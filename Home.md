@@ -10,6 +10,10 @@ dump commands tell how the gathering was changed to explicit
 ![image](https://github.com/AksharaKadire/Ansible_Learnings/assets/173362581/c77e65ac-5fb6-4d9f-a151-10d29cef0653)
 ![image](https://github.com/AksharaKadire/Ansible_Learnings/assets/173362581/ae8f2a10-0ea2-433e-a8d3-074662240e18)
 
+[parent_group:children]
+child_group1
+child_group2
+
 
 
 
