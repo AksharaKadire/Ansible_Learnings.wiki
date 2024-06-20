@@ -16,6 +16,9 @@ Let us now create a group of groups. Create a new group called all_servers and a
 web_servers
 db_servers
 
+![image](https://github.com/AksharaKadire/Ansible_Learnings/assets/173362581/e5abf86e-fe22-4a66-950b-71a379cf9e2c)
+![image](https://github.com/AksharaKadire/Ansible_Learnings/assets/173362581/4a163b8a-b563-40d2-bdcb-97d9937d2640)
+
 
 
 
