@@ -25,6 +25,9 @@ db_servers
 ![image](https://github.com/AksharaKadire/Ansible_Learnings/assets/173362581/35432c36-a455-42c5-abb5-df7f471000ae)
 ![image](https://github.com/AksharaKadire/Ansible_Learnings/assets/173362581/b60d90f0-63c8-4102-bb8f-5f81dca7887b)
 ![image](https://github.com/AksharaKadire/Ansible_Learnings/assets/173362581/760ba2a7-bf9c-49cd-9628-04cb55483da8)
+![image](https://github.com/AksharaKadire/Ansible_Learnings/assets/173362581/131ecb3e-2653-4c5d-9226-bfb2abda8423)
+![image](https://github.com/AksharaKadire/Ansible_Learnings/assets/173362581/fd8fc548-506d-4fb3-86a1-31070886f874)
+
 
 
 
