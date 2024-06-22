@@ -74,3 +74,66 @@ web_node3
 [us_nodes:children]
 boston_nodes
 dallas_nodes
+
+# Create a playbook called /home/bob/playbooks/command.yml which should execute the command to display the contents of file /etc/resolv.conf on localhost. Make sure to use command module to complete this task.
+
+Run below command:
+vi /home/bob/playbooks/command.yml
+Add below contents in it:
+---
+- name: Execute a command on localhost
+  hosts: localhost
+  connection: local
+  tasks:
+    - name: Execute a command
+      command: cat /etc/resolv.conf
+
+Try to run the playbook:
+
+cd /home/bob/playbooks
+ansible-playbook -i localhost, command.yml -vv
+
+# Create a playbook callled perm.yml under /home/bob/playbooks directory on student-node, an inventory file called inventory is already present under /home/bob/playbooks directory itself. Using this playbook perform below mentioned tasks: 
+# 1. Create an empty file called blog.txt under /opt/news/ directory on node01. Change its group owner to sam .
+# 2. Create an empty file called story.txt under /opt/news/ directory on node02. Change its user owner to sam .
+
+Run below command:
+
+
+vi /home/bob/playbooks/perm.yml
+
+
+
+Add below given code in it:
+
+
+---
+- hosts: node01
+  become: true
+  tasks:
+    - name: Creating blog.txt file
+      file:
+        path: /opt/news/blog.txt
+        state: touch
+        group: sam
+
+- hosts: node02
+  become: true
+  tasks:
+    - name: Creating story.txt file
+      file:
+        path: /opt/news/story.txt
+        state: touch
+        owner: sam
+
+
+
+Run the playbook:
+
+
+cd /home/bob/playbooks
+ansible-playbook -i inventory perm.yml
+
+
+
+
