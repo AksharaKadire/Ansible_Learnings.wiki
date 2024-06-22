@@ -66,7 +66,6 @@ vi /home/bob/playbooks/inventory_table
 
 Add below given data in it and save:
 
-
 #Web Servers
 web_node1 ansible_host=web01.xyz.com ansible_connection=winrm ansible_user=administrator ansible_password=Win$Pass
 web_node2 ansible_host=web02.xyz.com ansible_connection=winrm ansible_user=administrator ansible_password=Win$Pass
