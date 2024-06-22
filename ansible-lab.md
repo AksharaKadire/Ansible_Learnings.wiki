@@ -125,3 +125,32 @@ ansible-playbook -i inventory perm.yml
 
 With become: true, the playbook instructs Ansible to escalate privileges for the tasks within that play. This ensures that the necessary permissions are available to create the file in /opt/news.
 
+#Create a playbook called file.yml under /home/bob/playbooks/ directory and use this playbook to create a file called /opt/file.txt on node01 host. The contents of the file must be This file is created by Ansible!
+
+Run below command:
+
+
+vi /home/bob/playbooks/file.yml
+
+
+
+Add below code in it and save:
+
+
+---
+- hosts: node01
+  become: true
+  tasks:
+    - name: create a file
+      copy:
+        dest: /opt/file.txt
+        content: "This file is created by Ansible!"
+
+
+
+Run the playbook using below command:
+
+
+cd /home/bob/playbooks
+ansible-playbook -i inventory file.yml
+
