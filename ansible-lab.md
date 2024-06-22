@@ -98,15 +98,8 @@ ansible-playbook -i localhost, command.yml -vv
 # 2. Create an empty file called story.txt under /opt/news/ directory on node02. Change its user owner to sam .
 
 Run below command:
-
-
 vi /home/bob/playbooks/perm.yml
-
-
-
 Add below given code in it:
-
-
 ---
 - hosts: node01
   become: true
@@ -126,11 +119,7 @@ Add below given code in it:
         state: touch
         owner: sam
 
-
-
 Run the playbook:
-
-
 cd /home/bob/playbooks
 ansible-playbook -i inventory perm.yml
 
