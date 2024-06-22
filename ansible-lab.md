@@ -453,3 +453,48 @@ vi /home/bob/playbooks/archive.yml
 Run the below command to install ansible role geerlingguy.nodejs under location /home/bob/playbooks/roles:
 
 ansible-galaxy install geerlingguy.nodejs -p /home/bob/playbooks/roles
+
+#Create an Ansible role called package under /home/bob/playbooks/roles directory on student-node. It should install a package called nginx and should start its service as well.
+Further consume this role in /home/bob/playbooks/role.yml playbook so that this role can be applied on node01.
+
+Run below commands:
+
+
+cd /home/bob/playbooks/roles/
+ansible-galaxy init package
+vi /home/bob/playbooks/roles/package/tasks/main.yml
+
+
+
+Add below code in this task:
+
+
+---
+# tasks file for nginx
+- name: Install Nginx
+  ansible.builtin.package:
+    name: nginx 
+    state: latest
+- name: Start Nginx Service
+  ansible.builtin.service:
+    name: nginx 
+    state: started
+
+
+
+Now modify the /home/bob/playbooks/role.yml playbook so that it looks like as below:
+
+
+---
+- hosts: node01
+  become: true
+  roles:
+    - roles/package
+
+
+
+Run the playbook with below command:
+
+
+cd /home/bob/playbooks/
+ansible-playbook -i inventory role.yml
