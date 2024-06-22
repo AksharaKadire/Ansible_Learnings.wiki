@@ -123,6 +123,5 @@ Run the playbook:
 cd /home/bob/playbooks
 ansible-playbook -i inventory perm.yml
 
-
-
+With become: true, the playbook instructs Ansible to escalate privileges for the tasks within that play. This ensures that the necessary permissions are available to create the file in /opt/news.
 
