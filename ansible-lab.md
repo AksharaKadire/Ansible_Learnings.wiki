@@ -155,5 +155,40 @@ cd /home/bob/playbooks
 ansible-playbook -i inventory file.yml
 
 # (dont use file and touch command like the prev question as file command doesnt support to write contents in file)
+# Create a playbook called copy.yml under /home/bob/playbooks/ directory to copy /usr/src/blog/index.html file to both nodes i.e node01 and node02 at location /opt/blog
+
+Run below command:
+
+
+vi /home/bob/playbooks/copy.yml
+
+
+
+Add below code in it and save:
+
+
+---
+- hosts: all
+  become: true
+  tasks:
+    - copy:
+        src:  /usr/src/blog/index.html
+        dest: /opt/blog
+        remote_src: yes
+
+
+
+Run the playbook using below command:
+
+
+cd /home/bob/playbooks
+ansible-playbook -i inventory copy.yml
+
+#In Ansible, remote_src is an optional parameter used in file-related modules (such as copy, template, assemble, unarchive, etc.) to indicate whether the source file path (src) is on the Ansible control node (local machine where Ansible is executed) or on the target remote host itself.
+• Local Source (remote_src: no): This is the default behavior. When remote_src is not specified or set to no, Ansible assumes that the src file path is on the control node (where Ansible is running). Ansible will then transfer the file from the control node to the target hosts.
+• Remote Source (remote_src: yes): When remote_src is explicitly set to yes, Ansible expects the src file to already exist on the target remote host. In this case, Ansible will not attempt to transfer the file from the control node but will use the file directly from the specified src path on the remote host.
+has context menu
+
+
 
 
