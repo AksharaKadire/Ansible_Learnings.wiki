@@ -33,37 +33,14 @@ cd /home/bob/playbooks
 ansible -i inventory node02 -m ping -v
 
 # Represent the below given data in Ansible Inventory format in /home/bob/playbooks/inventory_table file
-Server Alias | Server Name | OS | User | Password
-sql_db1 | sql01.xyz.com | Linux | root | Lin$Pass
-sql_db2 | sql02.xyz.com | Linux | root | Lin$Pass
-web_node1 | web01.xyz.com | Win | administrator | Win$Pass
-web_node2 | web02.xyz.com | Win | administrator | Win$Pass
-web_node3 | web03.xyz.com | Win | administrator | Win$Pass
-
-<html>
-<body>
-<!--StartFragment-->
-Group | Members
--- | --
-db_nodes | sql_db1, sql_db2
-web_nodes | web_node1, web_node2, web_node3
-boston_nodes | sql_db1, web_node1
-dallas_nodes | sql_db2, web_node2, web_node3
-us_nodes | boston_nodes, dallas_nodes
-
-<!--EndFragment-->
-</body>
-</html>
+![image](https://github.com/AksharaKadire/Ansible_Learnings/assets/173362581/bbaa66db-fa55-4dff-96d8-70e046d9dd41)
+![image](https://github.com/AksharaKadire/Ansible_Learnings/assets/173362581/28ff4f62-164f-411d-9278-2dc3806d0334)
 
 
 
 Run below command:
 
-
 vi /home/bob/playbooks/inventory_table
-
-
-
 Add below given data in it and save:
 
 #Web Servers
