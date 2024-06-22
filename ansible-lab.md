@@ -154,3 +154,6 @@ Run the playbook using below command:
 cd /home/bob/playbooks
 ansible-playbook -i inventory file.yml
 
+# (dont use file and touch command like the prev question as file command doesnt support to write contents in file)
+
+
